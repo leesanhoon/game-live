@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+cd ~/douyin-vi && . .venv/bin/activate
+OUT=~/projects/tet-live/design/raw; mkdir -p "$OUT"
+STYLE="Polished cute 3D-render style mobile game art, soft warm lighting, vibrant colours, clean shapes, high detail, Vietnamese Lunar New Year (Tet)."
+draw() { [ -s "$OUT/$1.png" ] && { echo "skip $1"; return; }; echo "draw $1"; python gen_image.py "$2" "$OUT/$1.png" && echo "saved $1" || echo "FAIL $1"; }
+draw bg "$STYLE Vertical 9:16 portrait background, night scene: the front yard of a traditional northern Vietnamese countryside house with red tiled roof and warm glowing windows in the middle distance, a pink peach blossom tree at the left edge, a yellow apricot blossom tree at the right edge, small red lanterns, deep blue starry sky filling the whole top 40 percent and left empty for fireworks, flat empty brick courtyard filling the bottom 40 percent. No people, no text, no letters, no watermark."
+draw chars "$STYLE A 2x2 character sheet on a flat PURE WHITE background, four full-body chibi Vietnamese people kneeling and facing the viewer, happy, hands forward, each centered in its own quadrant, no borders, no grid lines, no text. Top-left: young man in blue ao dai and turban. Top-right: young woman in red ao dai. Bottom-left: grandmother with white hair in brown ao ba ba. Bottom-right: little child in yellow ao dai."
+draw props "$STYLE A 2x2 object sheet on a flat PURE WHITE background, each object centered in its own quadrant, no borders, no grid lines, no text. Top-left: one square green banh chung cake wrapped in dong leaves tied with bamboo strings in a grid, seen from slightly above. Top-right: big blackened metal cooking pot with lid standing on three bricks, no fire. Bottom-left: cute red and gold Vietnamese lion dance costume with two dancers, side view. Bottom-right: red lucky money envelope with gold flower ornament, no letters."
+echo DONE

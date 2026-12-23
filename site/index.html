@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(location.protocol==='http:'&&location.hostname==='gamelive.tanninh.id.vn')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<title>Game Live - Game tương tác cho phòng TikTok LIVE</title><meta name="description" content="Game cho người phát TikTok LIVE: người xem bình luận, thả tim, tặng quà là game trên màn hình phản ứng ngay.">
+<meta property="og:title" content="Game Live - Game tương tác cho phòng TikTok LIVE"><meta property="og:description" content="Người xem bình luận, thả tim, tặng quà là game phản ứng ngay."><meta property="og:image" content="https://gamelive.tanninh.id.vn/img/tet.webp">
+<link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="shared/fonts/fonts.css?v=__V__"><link rel="stylesheet" href="shared/site.css?v=__V__"></head>
+<body><header class="top"><div class="wrap"><a class="brand" href="./">Game Live</a><nav><a href="#game">Các game</a><a href="#cach-dung">Cách dùng</a></nav></div></header>
+<main class="wrap"><div class="hero"><div><h1>Game để cả phòng TikTok LIVE cùng chơi</h1><p>Người xem bình luận, thả tim hay tặng quà là game trên màn hình phản ứng ngay, có tên và ảnh của họ.</p><div class="row"><a class="btn" href="tet/play.html?demo=1">Xem game chạy thử</a><a class="btn alt" href="#game">Các game</a></div></div><img class="shot" src="img/tet-doc.webp?v=__V__" width="720" height="1280" alt="Game Gói Bánh Chưng Đón Tết đang chạy, người xem ngồi quanh nồi bánh dưới pháo hoa"></div>
+<section id="game"><h2>Các game</h2><div class="games" id="list"></div></section>
+<section id="cach-dung"><h2>Cách dùng khi lên LIVE</h2><ol class="steps"><li>Cài TikFinity Desktop trên máy tính đang phát LIVE, đăng nhập và nối với kênh TikTok của bạn. Đây là phần mềm của bên khác, giúp game đọc được bình luận, tim và quà.</li><li>Mở trang cài đặt của game, chỉnh mức quà và độ dài mỗi lượt, rồi bấm nút sao chép đường dẫn.</li><li>Dán đường dẫn vào OBS (nguồn Trình duyệt) hoặc TikTok LIVE Studio (nguồn Liên kết), khung 1080 x 1920.</li></ol></section></main>
+<footer><div class="wrap"><p>Game Live không thuộc và không được TikTok hay TikFinity bảo trợ.</p></div></footer>
+<script src="games.js?v=__V__"></script><script>
+document.getElementById('list').innerHTML=GAMES.map(g=>`<article class="game"><img src="img/${g.id}.webp?v=__V__" alt="Màn hình game ${g.name}" width="1280" height="800"><div><h3>${g.name}</h3><p>${g.desc}</p><div class="row"><a class="btn" href="${g.id}/">Cài đặt game</a><a class="btn alt" href="${g.id}/play.html?demo=1">Chạy thử</a></div></div></article>`).join('')
+</script></body></html>

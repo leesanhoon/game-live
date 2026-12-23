@@ -1,0 +1,21 @@
+# GitHub Pages deploy for a plain static folder (no build step): games, prototypes, mockups.
+# Copy to .github/workflows/pages.yml. SITE_DIR must be the folder that holds index.html (edit it if not `game`).
+# Put the CNAME file (one line: <sub>.tanninh.id.vn) INSIDE that folder so every deploy keeps the custom domain.
+# The sed stamps ?v=__V__ cache-busters with the commit sha (Cloudflare edge-caches JS/CSS for hours);
+# add more files to it if ES-module imports or Worker URLs also carry __V__.
+name: pages
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+env: { SITE_DIR: site }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v4
+      - run: find "$SITE_DIR" -name "*.html" -exec sed -i "s/__V__/${GITHUB_SHA::8}/g" {} +
+      - run: cd "$SITE_DIR" && zip -qr /tmp/o.zip . -x CNAME .nojekyll && mv /tmp/o.zip game-live-offline.zip
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: "${{ env.SITE_DIR }}" }
+      - uses: actions/deploy-pages@v4

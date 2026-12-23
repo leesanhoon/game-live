@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(location.protocol==='http:'&&location.hostname==='gamelive.tanninh.id.vn')location.replace('https://'+location.host+location.pathname)</script>
+<title>Gói Bánh Chưng Đón Tết - Cài đặt game TikTok LIVE</title><meta name="description" content="Game Tết cho TikTok LIVE: cả phòng gói bánh chưng, thả tim luộc bánh, tặng quà bắn pháo hoa.">
+<meta property="og:title" content="Gói Bánh Chưng Đón Tết - Game TikTok LIVE"><meta property="og:image" content="https://gamelive.tanninh.id.vn/img/tet.webp">
+<link rel="icon" href="../img/icon.svg"><link rel="stylesheet" href="../shared/fonts/fonts.css?v=__V__"><link rel="stylesheet" href="../shared/site.css?v=__V__"></head>
+<body><header class="top"><div class="wrap"><a class="brand" href="../">Game Live</a><nav><a href="../#game">Các game</a><a href="../#cach-dung">Cách dùng</a></nav></div></header>
+<main class="wrap panel"><div>
+<h1>Gói Bánh Chưng Đón Tết</h1><p>Cả phòng gói đủ bánh, thả tim giữ lửa cho bánh chín, rồi cùng xem pháo hoa giao thừa. Xong một nồi thì sang nồi lớn hơn.</p>
+<h2>Người xem làm gì</h2><table><tbody><tr><th scope="row">gói</th><td>Gói một chiếc bánh</td></tr><tr><th scope="row">củi, thả tim</th><td>Thêm lửa khi đang luộc bánh</td></tr><tr><th scope="row">pháo</th><td>Bắn một quả pháo hoa</td></tr><tr><th scope="row">chúc + lời chúc</th><td>Thả đèn trời mang lời chúc</td></tr><tr><th scope="row">Quà nhỏ</th><td>Pháo hoa có tên người tặng</td></tr><tr><th scope="row">Quà vừa</th><td>Múa lân chạy qua sân</td></tr><tr><th scope="row">Quà lớn</th><td>Mưa lì xì và loạt pháo hoa lớn</td></tr></tbody></table>
+<h2>Cài đặt</h2><form id="f" class="fields" onsubmit="return false">
+<label>Số bánh của nồi đầu<input type="number" name="cakes" value="20" min="5" max="500"><small>Phòng ít người nên để 10 đến 20.</small></label>
+<label>Số tim để bánh chín<input type="number" name="hearts" value="600" min="50" max="50000"><small>Phòng đông thì tăng lên.</small></label>
+<label>Quà vừa: từ bao nhiêu xu<input type="number" name="tier2" value="10" min="2" max="10000"></label>
+<label>Quà lớn: từ bao nhiêu xu<input type="number" name="tier3" value="99" min="3" max="50000"></label>
+<label>Pháo hoa giao thừa (giây)<input type="number" name="party" value="25" min="8" max="120"></label>
+<label>Từ muốn chặn thêm<input type="text" name="chan" placeholder="cách nhau bằng dấu phẩy"></label>
+<label>Âm lượng<input type="range" name="vol" value="0.6" min="0" max="1" step="0.1"></label>
+<div><label class="chk"><input type="checkbox" name="nhac" checked>Nhạc nền</label><label class="chk"><input type="checkbox" name="nhe">Máy yếu: giảm hiệu ứng</label></div></form>
+<h2>Đưa lên LIVE</h2><p>Mở TikFinity Desktop trước, rồi dán đường dẫn này vào OBS hoặc TikTok LIVE Studio.</p>
+<div class="row" style="margin:16px 0"><button class="btn" id="copy">Sao chép đường dẫn</button><a class="btn alt" id="open" target="_blank" rel="noopener">Mở màn phát</a><a class="btn alt" href="../game-live-offline.zip" download>Tải bản chạy trên máy</a></div>
+<p class="note">Trình duyệt có thể hỏi quyền truy cập thiết bị trên máy, hãy chọn cho phép. Nếu màn phát vẫn báo "Chưa nối TikFinity", tải bản chạy trên máy, giải nén, mở tệp tet/index.html rồi sao chép đường dẫn từ đó.</p>
+</div><aside class="prev" aria-label="Xem trước"><iframe id="p" title="Xem trước màn phát" allow="autoplay; loopback-network; local-network"></iframe>
+<p class="state" id="s" role="status">Đang xem trước</p>
+<div class="row"><button class="btn alt" data-t="chat">Gói bánh</button><button class="btn alt" data-t="like">Thả tim</button><button class="btn alt" data-t="wish">Lời chúc</button><button class="btn alt" data-t="1">Quà nhỏ</button><button class="btn alt" data-t="2">Quà vừa</button><button class="btn alt" data-t="3">Quà lớn</button></div>
+<div class="row"><button class="btn" id="demo" aria-pressed="false">Tự chạy thử</button><button class="btn alt" id="link">Thử nối TikFinity</button></div></aside></main>
+<script src="../shared/live.js?v=__V__"></script><script>
+const $=i=>document.getElementById(i),f=$('f'),KEY='gamelive-tet';let mode='noi=0';
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const e of f.elements)if(e.name in o)e.type==='checkbox'?e.checked=o[e.name]:e.value=o[e.name]}catch(e){}
+function params(){const o={},q=new URLSearchParams();for(const e of f.elements){if(!e.name)continue;o[e.name]=e.type==='checkbox'?e.checked:e.value;if(e.type==='checkbox'){if(e.checked!==e.defaultChecked)q.set(e.name,e.checked?'1':'0')}else if(e.value!==''&&e.value!==e.defaultValue)q.set(e.name,e.value)}try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}return q.toString()}
+const url=()=>{const q=params();return new URL('play.html'+(q?'?'+q:''),location.href).href};
+function load(){const u=url();$('open').href=u;$('p').src=u+(u.includes('?')?'&':'?')+mode}
+let t;f.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(load,500)});load();
+const send=ev=>$('p').contentWindow.postMessage({to:'tet',ev},'*');
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const u=Live.fakeUser(),k=b.dataset.t;if(k==='chat')send({...u,type:'chat',text:'gói'});else if(k==='like')send({...u,type:'like',count:60});else if(k==='wish')send({...u,type:'chat',text:'chúc cả nhà năm mới bình an'});else send({...u,type:'gift',gift:'Quà thử',count:1,coins:k==='1'?1:k==='2'?+f.tier2.value:+f.tier3.value})});
+$('demo').onclick=()=>{const on=mode!=='demo=1';mode=on?'demo=1':'noi=0';$('demo').textContent=on?'Dừng chạy thử':'Tự chạy thử';$('demo').setAttribute('aria-pressed',on);$('s').className='state';$('s').textContent=on?'Đang chạy với người xem giả':'Đang xem trước';load()};
+$('link').onclick=()=>{mode='noi=1';$('demo').textContent='Tự chạy thử';$('demo').setAttribute('aria-pressed',false);$('s').textContent='Đang nối TikFinity…';load()};
+addEventListener('message',m=>{if(m.source!==$('p').contentWindow||!m.data||m.data.from!=='tet'||mode!=='noi=1')return;const on=m.data.state==='on';$('s').className='state'+(on?' on':'');$('s').textContent=on?'Đã nối TikFinity':'Chưa thấy TikFinity trên máy này'});
+$('copy').onclick=async()=>{const u=url();try{await navigator.clipboard.writeText(u);$('copy').textContent='Đã sao chép'}catch(e){prompt('Sao chép đường dẫn này:',u)}setTimeout(()=>$('copy').textContent='Sao chép đường dẫn',2000)};
+</script></body></html>
