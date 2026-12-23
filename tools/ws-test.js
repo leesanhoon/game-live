@@ -3,7 +3,7 @@ const { chromium } = require('playwright-core'), { WebSocketServer } = require('
 const B = process.env.B || 'http://127.0.0.1:8123', PORT = 21299;
 (async () => {
   let wss = new WebSocketServer({ host: '127.0.0.1', port: PORT }); const all = m => wss.clients.forEach(c => c.send(JSON.stringify(m)));
-  const b = await chromium.launch({ args: ['--no-sandbox'], executablePath: process.env.CHS }), p = await b.newPage({ viewport: { width: 540, height: 960 } }), errs = []; p.on('pageerror', e => errs.push(e.message));
+  const b = await chromium.launch({ args: ['--no-sandbox'], executablePath: process.env.CHS }), p = await b.newPage({ viewport: { width: 540, height: 960 } }), errs = []; if (process.env.QUYEN) await p.context().grantPermissions(process.env.QUYEN.split(',')); p.on('pageerror', e => errs.push(e.message));
   await p.goto(B + '/tet/play.html?cong=' + PORT); await p.waitForTimeout(1500); assert.equal(wss.clients.size, 1, 'chưa nối');
   const u = { uniqueId: 'an.nguyen', userId: '1', nickname: 'An Nguyễn', profilePictureUrl: '' };
   all({ event: 'config', data: {} }); all({ event: 'chat', data: { ...u, comment: 'Gói' } });

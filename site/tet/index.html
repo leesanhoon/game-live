@@ -17,15 +17,15 @@
 <label>Từ muốn chặn thêm<input type="text" name="chan" placeholder="cách nhau bằng dấu phẩy"></label>
 <label>Âm lượng<input type="range" name="vol" value="0.6" min="0" max="1" step="0.1"></label>
 <div><label class="chk"><input type="checkbox" name="nhac" checked>Nhạc nền</label><label class="chk"><input type="checkbox" name="nhe">Máy yếu: giảm hiệu ứng</label></div></form>
-<h2>Đưa lên LIVE</h2><p>Mở TikFinity Desktop trước, rồi dán đường dẫn này vào OBS hoặc TikTok LIVE Studio.</p>
-<div class="row" style="margin:16px 0"><button class="btn" id="copy">Sao chép đường dẫn</button><a class="btn alt" id="open" target="_blank" rel="noopener">Mở màn phát</a><a class="btn alt" href="../game-live-offline.zip" download>Tải bản chạy trên máy</a></div>
-<p class="note">Trình duyệt có thể hỏi quyền truy cập thiết bị trên máy, hãy chọn cho phép. Nếu màn phát vẫn báo "Chưa nối TikFinity", tải bản chạy trên máy, giải nén, mở tệp tet/index.html rồi sao chép đường dẫn từ đó.</p>
+<h2>Đưa lên LIVE</h2><p id="how">Để lên LIVE thật, hãy dùng bản tải về: giải nén, mở tệp tet/index.html, chỉnh cài đặt rồi sao chép đường dẫn từ đó. Bản trên web này hợp để xem và chỉnh thử.</p>
+<div class="row" style="margin:16px 0"><a class="btn" id="dl" href="../game-live-offline.zip" download>Tải bản chạy trên máy</a><button class="btn alt" id="copy">Sao chép đường dẫn</button><a class="btn alt" id="open" target="_blank" rel="noopener">Mở màn phát</a></div>
+<p class="note" id="why">Trình duyệt thường chặn trang web nối vào phần mềm trên máy. Nếu bấm "Thử nối TikFinity" ở đây và được hỏi quyền, hãy chọn cho phép.</p>
 </div><aside class="prev" aria-label="Xem trước"><iframe id="p" title="Xem trước màn phát" allow="autoplay; loopback-network; local-network"></iframe>
 <p class="state" id="s" role="status">Đang xem trước</p>
 <div class="row"><button class="btn alt" data-t="chat">Gói bánh</button><button class="btn alt" data-t="like">Thả tim</button><button class="btn alt" data-t="wish">Lời chúc</button><button class="btn alt" data-t="1">Quà nhỏ</button><button class="btn alt" data-t="2">Quà vừa</button><button class="btn alt" data-t="3">Quà lớn</button></div>
 <div class="row"><button class="btn" id="demo" aria-pressed="false">Tự chạy thử</button><button class="btn alt" id="link">Thử nối TikFinity</button></div></aside></main>
 <script src="../shared/live.js?v=__V__"></script><script>
-const $=i=>document.getElementById(i),f=$('f'),KEY='gamelive-tet';let mode='noi=0';
+const $=i=>document.getElementById(i);if(location.protocol==='file:'){$('dl').remove();$('why').remove();$('copy').className='btn';$('how').textContent='Mở TikFinity Desktop trước. Với OBS, dán đường dẫn này vào nguồn Trình duyệt, khung 1080 x 1920. Với TikTok LIVE Studio, bấm Mở màn phát rồi thêm nguồn chụp cửa sổ đó.'}const f=$('f'),KEY='gamelive-tet';let mode='noi=0';
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const e of f.elements)if(e.name in o)e.type==='checkbox'?e.checked=o[e.name]:e.value=o[e.name]}catch(e){}
 function params(){const o={},q=new URLSearchParams();for(const e of f.elements){if(!e.name)continue;o[e.name]=e.type==='checkbox'?e.checked:e.value;if(e.type==='checkbox'){if(e.checked!==e.defaultChecked)q.set(e.name,e.checked?'1':'0')}else if(e.value!==''&&e.value!==e.defaultValue)q.set(e.name,e.value)}try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}return q.toString()}
 const url=()=>{const q=params();return new URL('play.html'+(q?'?'+q:''),location.href).href};
